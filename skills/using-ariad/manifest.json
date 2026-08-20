@@ -97,7 +97,7 @@
     },
     {
       "destination": "references/method/memory-closure.md",
-      "sha256": "a395c5c806eaf9b739128a94ce014afd466358edddef9b94e5122d92594c7668",
+      "sha256": "9502a12ddc693d96178bf07714c68af966810eea4fc98421362870f6d54a2241",
       "source": "docs/method/memory-closure.md"
     },
     {
@@ -137,7 +137,7 @@
     },
     {
       "destination": "assets/project-templates/docs/process/development-guide/documentation-and-memory.md",
-      "sha256": "af8428ca1ab9016ab1a0cf2701a264ca918ac9fb7d08f4c11874d1bb61f9eb1e",
+      "sha256": "99ffe9d7db62ef73da4d005fbff795b158c304f71e81025a51047e15a36c6ac5",
       "source": "docs/project-templates/docs/process/development-guide/documentation-and-memory.md"
     },
     {
@@ -252,7 +252,7 @@
     },
     {
       "destination": "SKILL.md",
-      "sha256": "7262c297d2aead00815f66151b0d25ab6e95a2e00b06860af5770c9492eac0f1",
+      "sha256": "1549a34b0954673d3f822d3dda7e82de3069a6a9d30f1eabacea0c4ab7c29787",
       "source": "authored:SKILL.md"
     },
     {
@@ -262,9 +262,9 @@
     }
   ],
   "format_version": "1",
-  "method_digest": "9257e4a6b9542dc5536af2bd17e7d60a9784711faaaa926591278f4be7f8371f",
+  "method_digest": "73fc35e0c842a39b0e7a0df58b5098082a807e1908406c327a2eb82f94de6823",
   "package": "using-ariad",
-  "package_digest": "82abd3545b6d456649bc33fddb19671939ab512dd0249050a25fe7600df25572",
+  "package_digest": "a2d1634e898d0d47191926079ba8b2872a5b0b1adde77274ff26d0ab81d3d3e6",
   "package_version": "0.2.1",
   "source_path": "skills/using-ariad"
 }

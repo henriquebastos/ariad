@@ -45,3 +45,4 @@ The promise is not more ceremony. The promise is coherent progress.
 - [Using Ariad Skill](skill/index.md) explains the portable package, versioning, and validation.
 - [Builder Mode Guide](adoption/builder-mode-guide.md) explains how to use the method with an agentic coding runtime.
 - [Mirror Extension (Maestro)](extension/index.md) describes the durable implementation path for Ariad inside Mirror Mind.
+- [AI Memory compatibility](extension/ai-memory.md) defines the boundary with optional personal, cross-repository memory.

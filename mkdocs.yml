@@ -76,8 +76,9 @@ nav:
   - Agent Skills:
       - Using Ariad: skill/index.md
       - Upgrading Ariad: skill/upgrading.md
-  - Optional Extension (Maestro):
-      - extension/index.md
+  - Optional Integrations:
+      - Mirror Extension (Maestro): extension/index.md
+      - Personal Memory (AI Memory): extension/ai-memory.md
 markdown_extensions:
   - admonition
   - toc:

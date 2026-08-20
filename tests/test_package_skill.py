@@ -53,6 +53,22 @@ class PackageSkillTests(unittest.TestCase):
         self.assertIn("## Refinement State Owner", template)
         self.assertIn("Not configured", template)
 
+    def test_optional_personal_memory_is_advisory_and_not_scaffolded(self):
+        generated, _ = PACKAGE_SKILL.expected_generated()
+        closure = generated["references/method/memory-closure.md"].decode()
+        template = generated["assets/project-templates/docs/process/development-guide/documentation-and-memory.md"].decode()
+        skill = (ROOT / "skills/using-ariad/SKILL.md").read_text(encoding="utf-8")
+
+        for text in (closure, template):
+            self.assertIn("optional", text)
+            self.assertIn("advisory", text)
+            self.assertIn("absent or unavailable", text)
+            self.assertIn("repository identity", text)
+            self.assertIn("source revision", text)
+            self.assertIn("does not satisfy Memory Closure", text)
+        self.assertIn("repository state remains authoritative", skill)
+        self.assertFalse(any(path.endswith(".ai-memory.toml") for path in generated))
+
 
 if __name__ == "__main__":
     unittest.main()

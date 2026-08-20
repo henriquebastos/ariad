@@ -57,6 +57,19 @@ class AdoptTests(unittest.TestCase):
             self.assertTrue((target / "docs/project/briefing/index.md").is_file())
             self.assertFalse((target / "index.md").exists())
 
+    def test_ai_memory_marker_is_preserved_and_does_not_affect_adoption(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            marker = target / ".ai-memory.toml"
+            content = 'workspace = "personal"\nproject = "example"\n'
+            marker.write_text(content)
+
+            result = self.run_adopt(target, True)
+
+            self.assertEqual(result.returncode, 0)
+            self.assertEqual(marker.read_text(), content)
+            self.assertTrue((target / "docs/ariad/index.md").is_file())
+
     def test_negative_agents_mention_requires_manual_integration(self):
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp)

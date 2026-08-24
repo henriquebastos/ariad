@@ -72,8 +72,13 @@
     },
     {
       "destination": "references/method/contracts-and-preferences.md",
-      "sha256": "dc2f05c7afb69fd987d7db079313380e255c39bb772a3c0470cf5d487f4d5fc0",
+      "sha256": "c17642e4db1df31ae1a28929eeb8a6b59a087d480a59f14701acb68d48d4290f",
       "source": "docs/method/contracts-and-preferences.md"
+    },
+    {
+      "destination": "references/method/domain-language.md",
+      "sha256": "fe5b770e2b1e48351b6d978f24601c9121ac30d30f0162c1403ff824a4f62dfd",
+      "source": "docs/method/domain-language.md"
     },
     {
       "destination": "references/method/driver-navigator.md",
@@ -92,12 +97,12 @@
     },
     {
       "destination": "references/method/index.md",
-      "sha256": "c4af0ea71cdee836262069581f81788df597621c75178294befb55502100088f",
+      "sha256": "fb1f74352b905dd0df7942914b452cff24d02768f98835b18cc98380dc4a79f7",
       "source": "docs/method/index.md"
     },
     {
       "destination": "references/method/memory-closure.md",
-      "sha256": "9502a12ddc693d96178bf07714c68af966810eea4fc98421362870f6d54a2241",
+      "sha256": "a4496f110a9579d9fcd3dd11e647c918a1ad8b61f5b7a50b57bb947157003567",
       "source": "docs/method/memory-closure.md"
     },
     {
@@ -107,7 +112,7 @@
     },
     {
       "destination": "references/method/overview.md",
-      "sha256": "6380feaec4d4ce0308492f17cebeff7b31afeb8a44b0a324895ff652fe2f8f4d",
+      "sha256": "a4920cc9c907565bff1b42d28eac9d571f52593cd4e227725c7ff224da433a9d",
       "source": "docs/method/overview.md"
     },
     {
@@ -127,7 +132,7 @@
     },
     {
       "destination": "assets/project-templates/docs/ariad/index.md",
-      "sha256": "b04abe0cf3e0a61fda36e621c87d4b69a56272df691faab82b55ebcf15972a71",
+      "sha256": "3d8108608279e98f3b1d4de97ca3d7e118647543f2eaede07b2da439e214a1af",
       "source": "docs/project-templates/docs/ariad/index.md"
     },
     {
@@ -137,7 +142,7 @@
     },
     {
       "destination": "assets/project-templates/docs/process/development-guide/documentation-and-memory.md",
-      "sha256": "99ffe9d7db62ef73da4d005fbff795b158c304f71e81025a51047e15a36c6ac5",
+      "sha256": "044d8f43967943bd484fb585c9fe8a4db80b6255a0d249c3e3198b397504e19f",
       "source": "docs/project-templates/docs/process/development-guide/documentation-and-memory.md"
     },
     {
@@ -196,13 +201,18 @@
       "source": "docs/project-templates/docs/project/briefing/current-state.md"
     },
     {
+      "destination": "assets/project-templates/docs/project/briefing/glossary.md",
+      "sha256": "57ccb27f5b290ac55a18313cc80f4efe8b2d36d83001a13cb28d8ca5dbcedb3f",
+      "source": "docs/project-templates/docs/project/briefing/glossary.md"
+    },
+    {
       "destination": "assets/project-templates/docs/project/briefing/identity-and-purpose.md",
-      "sha256": "c9bed98331326244cbbeeee7085aaa0448ead009397ccc09b0123c553557c9b8",
+      "sha256": "9a584741cd779aa2321b0a55c61e620c2c5ff4fde6f3f3921756b8b141aad2bd",
       "source": "docs/project-templates/docs/project/briefing/identity-and-purpose.md"
     },
     {
       "destination": "assets/project-templates/docs/project/briefing/index.md",
-      "sha256": "f32c8121212c86c9b9cc496d3c9b14f7700f7749e8535a77bb23c51edb90d314",
+      "sha256": "e306bda0bb9ea2a298962e305a22f6040e818dd000139c80f97b1a106c5393e5",
       "source": "docs/project-templates/docs/project/briefing/index.md"
     },
     {
@@ -252,7 +262,7 @@
     },
     {
       "destination": "SKILL.md",
-      "sha256": "1549a34b0954673d3f822d3dda7e82de3069a6a9d30f1eabacea0c4ab7c29787",
+      "sha256": "5db5a1f7b1bac16814a3dc4dba07bf002574cc83a3df4ff85bfad006dd97ad77",
       "source": "authored:SKILL.md"
     },
     {
@@ -262,9 +272,9 @@
     }
   ],
   "format_version": "1",
-  "method_digest": "73fc35e0c842a39b0e7a0df58b5098082a807e1908406c327a2eb82f94de6823",
+  "method_digest": "f6bb6577c0ab3650b67a15373fcb3e486e0d7243e40d810664550b37e49a4a52",
   "package": "using-ariad",
-  "package_digest": "a2d1634e898d0d47191926079ba8b2872a5b0b1adde77274ff26d0ab81d3d3e6",
-  "package_version": "0.2.1",
+  "package_digest": "9e6dadb6a98c2a0d24f672a2dc89428b8e6ff9737efb74abdec1afc1ed8a0f67",
+  "package_version": "0.3.0",
   "source_path": "skills/using-ariad"
 }

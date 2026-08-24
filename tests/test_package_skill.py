@@ -53,6 +53,15 @@ class PackageSkillTests(unittest.TestCase):
         self.assertIn("## Refinement State Owner", template)
         self.assertIn("Not configured", template)
 
+    def test_domain_language_is_canonical_packaged_and_routed(self):
+        generated, _ = PACKAGE_SKILL.expected_generated()
+        destination = "references/method/domain-language.md"
+        self.assertIn(destination, generated)
+        self.assertEqual(generated[destination], (ROOT / "docs/method/domain-language.md").read_bytes())
+        self.assertIn("assets/project-templates/docs/project/briefing/glossary.md", generated)
+        skill = (ROOT / "skills/using-ariad/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn(f"]({destination})", skill)
+
     def test_optional_personal_memory_is_advisory_and_not_scaffolded(self):
         generated, _ = PACKAGE_SKILL.expected_generated()
         closure = generated["references/method/memory-closure.md"].decode()

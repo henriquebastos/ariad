@@ -28,7 +28,7 @@ The adopter preflights every destination before normal writes. Exact files and a
 
 Use [Agent-Assisted Initialization](agent-assisted-initialization.md) or edit manually. Start with the smallest useful truth:
 
-- Read `docs/project/briefing/index.md`, then capture identity and purpose, current state, and constraints in their focused documents.
+- Read `docs/project/briefing/index.md`, then capture identity and purpose, current state, constraints, and accepted domain language in their focused documents. Keep tentative terminology in Exploration and obtain Navigator acceptance before adding glossary entries.
 - Read `docs/product/principles/index.md`, then put principles that should govern trade-offs in `current-principles.md`.
 - Keep roadmap structure and state conventions in `docs/project/roadmap/index.md`; put active or planned work in separate items with explicit `status` metadata rather than making the index a ledger.
 - Read `docs/process/development-guide/index.md`, then capture current commands and verification, documentation and memory, workflow and checkpoints, Navigator preferences, release and history, and local exceptions in the focused policy documents.
@@ -56,6 +56,8 @@ cp -n /path/to/ariad/docs/project-templates/docs/product/principles/*.md docs/pr
 ```
 
 Move every real current premise, rule, and principle from the three `migration-source.md` files into the focused documents that now own it. Compare and retain local rules instead of replacing them with defaults. Preserve consequential rationale in decision records, update `AGENTS.md` and local links to each directory's `index.md`, then delete the migration sources. Review `git diff` before committing to confirm no local knowledge was lost. The adopter intentionally does not perform this judgment-heavy migration.
+
+When upgrading a modular briefing created before the dedicated glossary existed, inspect `docs/project/briefing/identity-and-purpose.md` before adding `glossary.md`. If its `## Glossary` section contains real content, preserve that file unchanged until the Navigator reviews a move: create the dedicated owner without overwriting any existing file, move each accepted definition once, replace the old section with a link, and verify the definition no longer exists in both places. If both locations contain content or another local glossary exists, surface the conflict and reconcile it manually. The report-only upgrade audit identifies these cases; it never copies or deletes glossary content.
 
 ## Run one small change
 

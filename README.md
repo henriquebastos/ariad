@@ -34,6 +34,8 @@ Ariad is built on a small set of load-bearing ideas. They are simple enough to i
 
 **Opinionated defaults.** Ariad has a [method contract and Navigator preference defaults](docs/method/contracts-and-preferences.md). The contract protects coherence. The defaults give new users a complete starting posture. Advanced Navigators and projects can override preferences such as commit frequency, push policy, checkpoint compression, and documentation detail.
 
+**Shared domain language.** Ariad gives accepted project-specific terms a [single current glossary owner](docs/method/domain-language.md). The Driver surfaces conflicting meanings and keeps tentative terminology in Exploration; the Navigator accepts additions and redefinitions.
+
 **Explicit policies.** Ariad makes recurring operational decisions visible through [explicit policies](docs/method/explicit-policies.md), starting with coherent updates to runtimes, methods, migrations, templates, and installed tooling.
 
 **Methodological roots.** Ariad's [roots](docs/method/methodological-roots.md) differ by work area. Delivery draws most strongly from XP and Kanban. Exploration draws from Complexity Theory, Cynefin, sensemaking, inquiry, discovery work, and reflective practice. Refinement draws from maintenance, continuous improvement, technical stewardship, and product care.

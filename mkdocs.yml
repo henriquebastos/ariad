@@ -20,6 +20,7 @@ nav:
       - Driver and Navigator: method/driver-navigator.md
       - Process, Project, Product: method/triad.md
       - Contracts and Preferences: method/contracts-and-preferences.md
+      - Domain Language: method/domain-language.md
       - Explicit Policies: method/explicit-policies.md
       - Memory Closure: method/memory-closure.md
       - Methodological Roots: method/methodological-roots.md
@@ -49,6 +50,7 @@ nav:
       - Project Briefing:
           - project-templates/docs/project/briefing/index.md
           - Identity and Purpose: project-templates/docs/project/briefing/identity-and-purpose.md
+          - Glossary: project-templates/docs/project/briefing/glossary.md
           - Current State: project-templates/docs/project/briefing/current-state.md
           - Constraints and Environment: project-templates/docs/project/briefing/constraints-and-environment.md
       - Decisions: project-templates/docs/project/decisions/index.md

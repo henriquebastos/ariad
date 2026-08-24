@@ -15,6 +15,9 @@ HARNESS_SUPPORT = (".agents/setup", ".agents/resume", ".amp/services.yaml")
 MEMORY_NAMES = ("decisions", "roadmap", "exploration", "debt", "worklog", "workbench")
 LEGACY = {"briefing": "docs/project/briefing.md", "development_guide": "docs/process/development-guide.md", "principles": "docs/product/principles.md"}
 MODULAR = {k: v.removesuffix(".md") + "/index.md" for k, v in LEGACY.items()}
+IDENTITY_PATH = "docs/project/briefing/identity-and-purpose.md"
+GLOSSARY_PATH = "docs/project/briefing/glossary.md"
+LEGACY_GLOSSARY_PLACEHOLDERS = {"Define project-specific terms an agent must understand."}
 DOC_ROOTS = ("docs/process", "docs/project", "docs/product", "docs/references", "docs/operator")
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
 TARGET_EXCLUDES = {".git", ".venv", "node_modules", "site", "build", "dist", ".agents", ".claude", ".codex"}
@@ -154,6 +157,37 @@ def target_text_files(root: Path) -> list[Path]:
         except OSError: continue
     return found
 
+def markdown_section(text: str, heading: str) -> str | None:
+    match=re.search(r"^##\s+"+re.escape(heading)+r"\s*#*\s*$",text,re.IGNORECASE|re.MULTILINE)
+    if not match: return None
+    following=re.search(r"^#{1,2}\s+",text[match.end():],re.MULTILINE)
+    end=match.end()+(following.start() if following else len(text[match.end():]))
+    return text[match.end():end].strip()
+
+def domain_language_report(target: Path, text_files: list[Path], excluded_roots: list[str]) -> dict:
+    identity_state,identity=probe(target,IDENTITY_PATH)
+    legacy="absent"; identity_links_owner=False
+    if identity_state == "file" and identity:
+        try:
+            identity_text=identity.read_text(encoding="utf-8",errors="replace")
+            body=markdown_section(identity_text,"Glossary")
+            identity_links_owner="glossary.md" in identity_text
+        except OSError: body=None; identity_state="collision"
+        if body is not None: legacy="placeholder" if not body or body in LEGACY_GLOSSARY_PLACEHOLDERS else "nonempty"
+    glossary_state,_=probe(target,GLOSSARY_PATH)
+    heading=re.compile(r"^#{1,6}\s+Glossary\s*#*\s*$",re.IGNORECASE|re.MULTILINE)
+    other=[]
+    for path in text_files:
+        relative=path.relative_to(target).as_posix()
+        if relative in (IDENTITY_PATH,GLOSSARY_PATH) or path.suffix.lower() != ".md": continue
+        if any(relative == root or relative.startswith(root+"/") for root in excluded_roots): continue
+        try: text=path.read_text(encoding="utf-8",errors="replace")
+        except OSError: continue
+        if heading.search(text): other.append(relative)
+    return {"owner":GLOSSARY_PATH,"owner_state":glossary_state,"identity_state":identity_state,
+            "identity_links_owner":identity_links_owner,"legacy_identity_section":legacy,
+            "other_glossary_candidates":sorted(other)}
+
 def memory_summary(target: Path, memories: list[str]) -> list[dict]:
     summaries=[]
     for relative in memories:
@@ -193,13 +227,15 @@ def audit(target: Path, candidate: Path, installed_paths: list[str] | None=None,
     installed=[package(target/rel,target) for rel in locations]
     candidate_pkg=package(candidate/"skills/using-ariad",candidate); cm=candidate_pkg.get("manifest") or {}
     components={"source_template":contract(candidate,"docs/project-templates/AGENTS.md"), "packaged_agents_asset":contract(candidate,"skills/using-ariad/assets/project-templates/AGENTS.md"),
-                "source_router":probe(candidate,"docs/project-templates/docs/ariad/index.md")[0]=="file", "packaged_router":probe(candidate,"skills/using-ariad/assets/project-templates/docs/ariad/index.md")[0]=="file"}
-    compatible=all((components["source_template"]["marker"],components["source_template"]["directive"],components["packaged_agents_asset"]["marker"],components["packaged_agents_asset"]["directive"],components["source_router"],components["packaged_router"]))
+                "source_router":probe(candidate,"docs/project-templates/docs/ariad/index.md")[0]=="file", "packaged_router":probe(candidate,"skills/using-ariad/assets/project-templates/docs/ariad/index.md")[0]=="file",
+                "source_glossary":probe(candidate,"docs/project-templates/docs/project/briefing/glossary.md")[0]=="file", "packaged_glossary":probe(candidate,"skills/using-ariad/assets/project-templates/docs/project/briefing/glossary.md")[0]=="file"}
+    compatible=all((components["source_template"]["marker"],components["source_template"]["directive"],components["packaged_agents_asset"]["marker"],components["packaged_agents_asset"]["directive"],components["source_router"],components["packaged_router"],components["source_glossary"],components["packaged_glossary"]))
     eligible=bool(cm.get("valid") and compatible)
     refs={v:[] for v in LEGACY.values()}
     docs_state, docs_root = probe(target,"docs")
     markdown = safe_files(docs_root,"*.md",set()) if docs_state == "dir" and docs_root else []
     text_files=target_text_files(target)
+    domain_language=domain_language_report(target,text_files,locations)
     semantic_evidence=[]
     for source in text_files:
         try: text=source.read_text(encoding="utf-8",errors="replace")
@@ -247,6 +283,31 @@ def audit(target: Path, candidate: Path, installed_paths: list[str] | None=None,
     existing=bool(memories or old or any(probe(target,p)[0] != "absent" for p in (*LEGACY.values(),*MODULAR.values(),*DOC_ROOTS)))
     if not router and integration["router_state"]=="absent" and eligible: ops["manual_integration" if existing else "safe_additive"].append("add docs/ariad/index.md router")
     elif integration["router_state"]=="collision": ops["manual_integration"].append("docs/ariad/index.md path is unsafe or colliding")
+    glossary_state=domain_language["owner_state"]; legacy_glossary=domain_language["legacy_identity_section"]
+    other_glossaries=domain_language["other_glossary_candidates"]
+    if glossary_state == "absent":
+        if legacy_glossary == "nonempty":
+            ops["manual_integration"].append(f"preserve nonempty legacy ## Glossary in {IDENTITY_PATH}; after Navigator review move accepted definitions once into {GLOSSARY_PATH}, then replace the legacy section with a link")
+        elif domain_language["identity_state"] == "collision":
+            ops["manual_integration"].append(f"{IDENTITY_PATH} is unsafe or colliding; inspect it before adding {GLOSSARY_PATH}")
+        elif not other_glossaries:
+            if eligible: ops["safe_additive"].append(f"add dedicated default glossary at {GLOSSARY_PATH}")
+        if other_glossaries:
+            ops["manual_integration"].append(f"review existing glossary candidates before adding {GLOSSARY_PATH}: {', '.join(other_glossaries)}")
+        if legacy_glossary == "placeholder":
+            ops["manual_integration"].append(f"replace the legacy glossary placeholder in {IDENTITY_PATH} with a link to {GLOSSARY_PATH}")
+    elif glossary_state == "file":
+        ops["retain_unchanged"].append(GLOSSARY_PATH)
+        if legacy_glossary == "nonempty":
+            ops["destructive_ambiguous_denied"].append(f"both {GLOSSARY_PATH} and the legacy ## Glossary in {IDENTITY_PATH} contain or may contain current truth; retain both until Navigator-reviewed reconciliation")
+        elif legacy_glossary == "placeholder":
+            ops["manual_integration"].append(f"replace the legacy glossary placeholder in {IDENTITY_PATH} with a link to {GLOSSARY_PATH}")
+        if other_glossaries:
+            ops["manual_integration"].append(f"surface possible glossary duplication with {GLOSSARY_PATH}: {', '.join(other_glossaries)}")
+    else:
+        ops["manual_integration"].append(f"{GLOSSARY_PATH} is unsafe or colliding")
+    if domain_language["identity_state"] == "file" and legacy_glossary == "absent" and not domain_language["identity_links_owner"]:
+        ops["manual_integration"].append(f"link {IDENTITY_PATH} to the dedicated glossary owner without copying definitions")
     for path in LEGACY.values():
         if probe(target,path)[0] != "absent": ops["destructive_ambiguous_denied"].append(f"retain; semantic migration of {path} is manual")
     deltas=[]
@@ -259,7 +320,7 @@ def audit(target: Path, candidate: Path, installed_paths: list[str] | None=None,
     candidate_report={"path":str(candidate),"source_url":sanitize_url(git(candidate,"config","--get","remote.origin.url")),"revision":cg["head"],"branch":cg["branch"],"dirty":cg["dirty"],"staged":cg["staged"],"version":cm.get("version"),"method_digest":cm.get("method_digest"),"package_digest":cm.get("package_digest"),"package_valid":cm.get("valid",False),"package_invalid_reasons":cm.get("invalid_reasons",[]),"contract_components":components,"contract_compatible":compatible,"using_ariad":candidate_pkg}
     absences={"exploration_memory":not any(p.endswith("/exploration") or p == "exploration" for p in memories),
               "empty_worklog":any(s["path"].endswith("/worklog") and s["entries"] == 0 for s in summaries)}
-    return {"schema_version":1,"mode":"report-only","target":str(target),"git":git_report(target),"agents_scopes":agents,"harness_files":[p for p in HARNESSES if probe(target,p)[0]=="file"],"harness_support_files":harness_support,"integration":integration,"installed_packages":installed,"candidate":candidate_report,"candidate_compatibility":components,"candidate_compatible":compatible,"package_deltas":deltas,"documents":{k:{"legacy":probe(target,LEGACY[k])[0]=="file","modular_index":probe(target,MODULAR[k])[0]=="file"} for k in LEGACY},"legacy_inbound_references":refs,"semantic_ariad_evidence":sorted(set(semantic_evidence)),"project_memory":memories,"project_memory_summary":summaries,"intentional_absence_candidates":absences,"adjacent_project_docs":adjacent,"operations":ops}
+    return {"schema_version":1,"mode":"report-only","target":str(target),"git":git_report(target),"agents_scopes":agents,"harness_files":[p for p in HARNESSES if probe(target,p)[0]=="file"],"harness_support_files":harness_support,"integration":integration,"installed_packages":installed,"candidate":candidate_report,"candidate_compatibility":components,"candidate_compatible":compatible,"package_deltas":deltas,"documents":{k:{"legacy":probe(target,LEGACY[k])[0]=="file","modular_index":probe(target,MODULAR[k])[0]=="file"} for k in LEGACY},"domain_language":domain_language,"legacy_inbound_references":refs,"semantic_ariad_evidence":sorted(set(semantic_evidence)),"project_memory":memories,"project_memory_summary":summaries,"intentional_absence_candidates":absences,"adjacent_project_docs":adjacent,"operations":ops}
 
 def show(v): return "unknown" if v is None else str(v)
 def render(data: dict) -> str:
@@ -271,7 +332,8 @@ def render(data: dict) -> str:
     absence=data["intentional_absence_candidates"]
     evidence=data["semantic_ariad_evidence"]
     evidence_summary=(f"{len(evidence)} paths (examples: {', '.join(evidence[:5])}; full inventory in JSON)" if evidence else "none")
-    lines=["Ariad upgrade audit (report-only)",f"Target: {data['target']}",f"Git: branch={show(data['git']['branch'])} head={show(data['git']['head'])} dirty={show(data['git']['dirty'])} staged={show(data['git']['staged'])}",f"Candidate: source={show(c['source_url'])} revision={show(c['revision'])} branch={show(c['branch'])} dirty={show(c['dirty'])} staged={show(c['staged'])}",f"  version={show(c['version'])} method={show(c['method_digest'])} package={show(c['package_digest'])} valid={c['package_valid']} contract={c['contract_compatible']} reasons={'; '.join(c['package_invalid_reasons']) or 'none'}",f"  contract components: source-template={components['source_template']['marker'] and components['source_template']['directive']} packaged-agents={components['packaged_agents_asset']['marker'] and components['packaged_agents_asset']['directive']} source-router={components['source_router']} packaged-router={components['packaged_router']}",f"AGENTS scopes: {', '.join(data['agents_scopes']) or 'none'}",f"Harness files: {', '.join(data['harness_files']) or 'none'}",f"Harness support (retain): {', '.join(data['harness_support_files']) or 'none'}",f"Entrypoint: marker={data['integration']['marker']} directive={data['integration']['directive']} router={data['integration']['router']} old-marker={data['integration']['old_marker']}",f"Documents: {documents}","Legacy inbound references: "+("; ".join(inbound) or "none"),f"Semantic Ariad evidence: {evidence_summary}",f"Project memory: {memory or 'none'}",f"Possible intentional absences: exploration={absence['exploration_memory']} empty-worklog={absence['empty_worklog']}",f"Adjacent project docs: {len(data['adjacent_project_docs'])} (full inventory in JSON)"]
+    domain=data["domain_language"]
+    lines=["Ariad upgrade audit (report-only)",f"Target: {data['target']}",f"Git: branch={show(data['git']['branch'])} head={show(data['git']['head'])} dirty={show(data['git']['dirty'])} staged={show(data['git']['staged'])}",f"Candidate: source={show(c['source_url'])} revision={show(c['revision'])} branch={show(c['branch'])} dirty={show(c['dirty'])} staged={show(c['staged'])}",f"  version={show(c['version'])} method={show(c['method_digest'])} package={show(c['package_digest'])} valid={c['package_valid']} contract={c['contract_compatible']} reasons={'; '.join(c['package_invalid_reasons']) or 'none'}",f"  contract components: source-template={components['source_template']['marker'] and components['source_template']['directive']} packaged-agents={components['packaged_agents_asset']['marker'] and components['packaged_agents_asset']['directive']} source-router={components['source_router']} packaged-router={components['packaged_router']} source-glossary={components['source_glossary']} packaged-glossary={components['packaged_glossary']}",f"AGENTS scopes: {', '.join(data['agents_scopes']) or 'none'}",f"Harness files: {', '.join(data['harness_files']) or 'none'}",f"Harness support (retain): {', '.join(data['harness_support_files']) or 'none'}",f"Entrypoint: marker={data['integration']['marker']} directive={data['integration']['directive']} router={data['integration']['router']} old-marker={data['integration']['old_marker']}",f"Documents: {documents}",f"Domain language: owner={domain['owner_state']} identity-link={domain['identity_links_owner']} legacy-identity={domain['legacy_identity_section']} other-candidates={', '.join(domain['other_glossary_candidates']) or 'none'}","Legacy inbound references: "+("; ".join(inbound) or "none"),f"Semantic Ariad evidence: {evidence_summary}",f"Project memory: {memory or 'none'}",f"Possible intentional absences: exploration={absence['exploration_memory']} empty-worklog={absence['empty_worklog']}",f"Adjacent project docs: {len(data['adjacent_project_docs'])} (full inventory in JSON)"]
     if not data["installed_packages"]: lines.append("Installed packages: none")
     for p in data["installed_packages"]:
         m=p.get("manifest") or {}; lines.append(f"Installed: {p['path']} version={show(m.get('version'))} method={show(m.get('method_digest'))} package={show(m.get('package_digest'))} valid={m.get('valid',False)} reasons={'; '.join(m.get('invalid_reasons',[])) or 'none'}")

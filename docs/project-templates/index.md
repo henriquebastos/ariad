@@ -18,7 +18,7 @@ The `using-ariad` Agent Skill is the self-contained, portable method package. In
 
 The documentation templates create the minimum memory surface required for coherent work:
 
-- **Project briefing**: focused current project context under `docs/project/briefing/` that should not be re-explained every session.
+- **Project briefing**: focused current project context under `docs/project/briefing/` that should not be re-explained every session, including one glossary owner for accepted project-specific domain language.
 - **Decisions**: one decision record per file in `docs/project/decisions/records/`, with `status` distinguishing open, decided, superseded, and dropped records.
 - **Roadmap**: meaningful progress as item files or folders whose own metadata carries lifecycle state.
 - **Technical Debt Ledger**: structural cost consciously carried by the project, stored as one debt item per file in `docs/project/debt/items/`, with revisit triggers and closure conditions.

@@ -29,7 +29,7 @@ Do not overwrite files without showing me the proposed content first.
 
 Prepare drafts for:
 
-- docs/project/briefing/index.md and its focused identity/purpose, current-state, and constraints/environment documents
+- docs/project/briefing/index.md and its focused identity/purpose, glossary, current-state, and constraints/environment documents
 - docs/product/principles/index.md and current-principles.md
 - docs/project/roadmap/index.md, keeping it as a structure guide rather than a central mutable work list
 - docs/process/development-guide/index.md and the relevant focused current-policy documents it links
@@ -41,6 +41,8 @@ Also identify any Navigator preferences that should be explicit in `docs/process
 - AGENTS.md, if it needs project-specific adjustments
 
 For each draft, distinguish what you inferred from the repository from what you need me to confirm.
+
+For the glossary, include only project-specific terms whose ambiguity changes reasoning, behavior, boundaries, validation, or product meaning. Keep tentative terms in Exploration. Show proposed additions or redefinitions to me and wait for my acceptance before publishing them as current glossary truth. Surface conflicts with code, specifications, project docs, or my language instead of resolving them silently.
 
 Keep the first version concise. The goal is not perfect documentation. The goal is enough project memory for the next Driver session to stop starting from zero.
 
@@ -57,7 +59,7 @@ Correct wrong assumptions, add missing constraints, remove invented certainty, a
 
 A good initialization produces:
 
-- a briefing that explains what the project is and how work should happen,
+- a briefing that explains what the project is and gives accepted domain language one glossary owner,
 - product principles that guide trade-offs,
 - a roadmap guide plus item files or folders for any real active or planned work,
 - a local development guide with commands, validation, documentation, release rules, and Navigator preferences,

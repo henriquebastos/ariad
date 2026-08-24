@@ -14,7 +14,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "skills/using-ariad"
-VERSION = "0.2.1"
+VERSION = "0.3.0"
 SOURCE_PATH = "skills/using-ariad"
 SIZE_BUDGET = 750_000
 
@@ -23,7 +23,8 @@ REFERENCE_SOURCES = (
     "docs/method/index.md", "docs/method/overview.md", "docs/method/work-areas.md",
     "docs/method/expand-collapse.md", "docs/method/driver-navigator.md",
     "docs/method/triad.md", "docs/method/contracts-and-preferences.md",
-    "docs/method/explicit-policies.md", "docs/method/memory-closure.md",
+    "docs/method/domain-language.md", "docs/method/explicit-policies.md",
+    "docs/method/memory-closure.md",
     "docs/method/methodological-roots.md",
     "docs/exploration/index.md", "docs/exploration/conceptual-model.md",
     "docs/exploration/flow.md", "docs/exploration/visual-grammar.md",

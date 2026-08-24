@@ -68,6 +68,58 @@ class UpgradeAuditTests(unittest.TestCase):
             self.assertTrue(data["intentional_absence_candidates"]["empty_worklog"])
             self.assertTrue(data["intentional_absence_candidates"]["exploration_memory"])
 
+    def test_nonempty_legacy_glossary_is_preserved_for_manual_migration(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp); briefing = target / "docs/project/briefing"; briefing.mkdir(parents=True)
+            identity = briefing / "identity-and-purpose.md"
+            content = "# Identity and Purpose\n\n## Glossary\n\n### Member\n\nA person with an active paid seat.\n"
+            identity.write_text(content)
+            before = tree_digest(target)
+
+            data = json.loads(self.run_audit(target).stdout)
+
+            self.assertEqual(before, tree_digest(target))
+            self.assertEqual(identity.read_text(), content)
+            self.assertFalse((briefing / "glossary.md").exists())
+            self.assertEqual(data["domain_language"]["legacy_identity_section"], "nonempty")
+            self.assertEqual(data["domain_language"]["owner_state"], "absent")
+            operations = "\n".join(data["operations"]["manual_integration"])
+            self.assertIn("preserve nonempty legacy ## Glossary", operations)
+            self.assertIn("move accepted definitions once", operations)
+
+    def test_coexisting_legacy_and_dedicated_glossaries_deny_automatic_reconciliation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp); briefing = target / "docs/project/briefing"; briefing.mkdir(parents=True)
+            (briefing / "identity-and-purpose.md").write_text("# Identity\n\n## Glossary\n\n### Member\n\nLegacy meaning.\n")
+            (briefing / "glossary.md").write_text("# Glossary\n\n## Member\n\nCurrent meaning.\n")
+
+            data = json.loads(self.run_audit(target).stdout)
+
+            denied = "\n".join(data["operations"]["destructive_ambiguous_denied"])
+            self.assertIn("retain both until Navigator-reviewed reconciliation", denied)
+            self.assertIn("docs/project/briefing/glossary.md", data["operations"]["retain_unchanged"])
+
+    def test_alternate_glossary_blocks_safe_addition_of_a_duplicate_owner(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp); alternate = target / "docs/domain/glossary.md"; alternate.parent.mkdir(parents=True)
+            alternate.write_text("# Glossary\n\n## Member\n\nA project-specific meaning.\n")
+
+            data = json.loads(self.run_audit(target).stdout)
+
+            self.assertEqual(data["domain_language"]["other_glossary_candidates"], ["docs/domain/glossary.md"])
+            self.assertNotIn("add dedicated default glossary at docs/project/briefing/glossary.md", data["operations"]["safe_additive"])
+            manual = "\n".join(data["operations"]["manual_integration"])
+            self.assertIn("review existing glossary candidates", manual)
+
+    def test_installed_package_glossary_asset_is_not_a_project_owner(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp); asset = target / "skills/using-ariad/assets/project-templates/docs/project/briefing/glossary.md"
+            asset.parent.mkdir(parents=True); asset.write_text("# Glossary\n")
+
+            data = json.loads(self.run_audit(target).stdout)
+
+            self.assertEqual(data["domain_language"]["other_glossary_candidates"], [])
+
     def test_human_report_aggregates_large_memory_inventory(self):
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp); records = target / "docs/project/decisions/records"; records.mkdir(parents=True)

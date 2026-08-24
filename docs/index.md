@@ -39,6 +39,7 @@ The promise is not more ceremony. The promise is coherent progress.
 - [User and Technical Story Lifecycle](delivery/story-lifecycle.md) describes the delivery rhythm for bounded change.
 - [Checkpoints](delivery/checkpoints.md) names the pauses where Navigator judgment re-enters delivery work.
 - [Contracts and Preferences](method/contracts-and-preferences.md) separates Ariad's invariants from configurable Navigator preference defaults.
+- [Domain Language](method/domain-language.md) defines how projects read, propose, accept, update, retrieve, and close canonical terminology.
 - [Explicit Policies](method/explicit-policies.md) defines recurring operating policies, starting with coherent updates.
 - [Methodological Roots](method/methodological-roots.md) names the different roots behind Exploration, Delivery, and Refinement.
 - [Install in a Project](adoption/install-in-a-project.md) shows how to adopt the method in a repository.

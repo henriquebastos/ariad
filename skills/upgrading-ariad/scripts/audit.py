@@ -16,7 +16,8 @@ MEMORY_NAMES = ("decisions", "roadmap", "exploration", "debt", "worklog", "workb
 LEGACY = {"briefing": "docs/project/briefing.md", "development_guide": "docs/process/development-guide.md", "principles": "docs/product/principles.md"}
 MODULAR = {k: v.removesuffix(".md") + "/index.md" for k, v in LEGACY.items()}
 IDENTITY_PATH = "docs/project/briefing/identity-and-purpose.md"
-GLOSSARY_PATH = "docs/project/briefing/glossary.md"
+GLOSSARY_DIR = "docs/project/glossary"
+GLOSSARY_PATH = GLOSSARY_DIR + "/index.md"
 LEGACY_GLOSSARY_PLACEHOLDERS = {"Define project-specific terms an agent must understand."}
 DOC_ROOTS = ("docs/process", "docs/project", "docs/product", "docs/references", "docs/operator")
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
@@ -158,9 +159,10 @@ def target_text_files(root: Path) -> list[Path]:
     return found
 
 def markdown_section(text: str, heading: str) -> str | None:
-    match=re.search(r"^##\s+"+re.escape(heading)+r"\s*#*\s*$",text,re.IGNORECASE|re.MULTILINE)
+    """Match the heading at any level; the section ends at the next same-or-higher heading."""
+    match=re.search(r"^(#{1,6})\s+"+re.escape(heading)+r"\s*#*\s*$",text,re.IGNORECASE|re.MULTILINE)
     if not match: return None
-    following=re.search(r"^#{1,2}\s+",text[match.end():],re.MULTILINE)
+    following=re.search(r"^#{1,%d}\s+"%len(match.group(1)),text[match.end():],re.MULTILINE)
     end=match.end()+(following.start() if following else len(text[match.end():]))
     return text[match.end():end].strip()
 
@@ -171,22 +173,24 @@ def domain_language_report(target: Path, text_files: list[Path], excluded_roots:
         try:
             identity_text=identity.read_text(encoding="utf-8",errors="replace")
             body=markdown_section(identity_text,"Glossary")
-            identity_links_owner="glossary.md" in identity_text
+            identity_links_owner="glossary/index.md" in identity_text
         except OSError: body=None; identity_state="collision"
         if body is not None: legacy="placeholder" if not body or body in LEGACY_GLOSSARY_PLACEHOLDERS else "nonempty"
     glossary_state,_=probe(target,GLOSSARY_PATH)
+    glossary_dir_state,_=probe(target,GLOSSARY_DIR)
     heading=re.compile(r"^#{1,6}\s+Glossary\s*#*\s*$",re.IGNORECASE|re.MULTILINE)
     other=[]
     for path in text_files:
         relative=path.relative_to(target).as_posix()
-        if relative in (IDENTITY_PATH,GLOSSARY_PATH) or path.suffix.lower() != ".md": continue
+        if relative == IDENTITY_PATH or relative.startswith(GLOSSARY_DIR+"/") or path.suffix.lower() != ".md": continue
         if any(relative == root or relative.startswith(root+"/") for root in excluded_roots): continue
+        if any("glossary" in part.lower() for part in relative.split("/")): other.append(relative); continue
         try: text=path.read_text(encoding="utf-8",errors="replace")
         except OSError: continue
         if heading.search(text): other.append(relative)
-    return {"owner":GLOSSARY_PATH,"owner_state":glossary_state,"identity_state":identity_state,
-            "identity_links_owner":identity_links_owner,"legacy_identity_section":legacy,
-            "other_glossary_candidates":sorted(other)}
+    return {"owner":GLOSSARY_PATH,"owner_state":glossary_state,"owner_dir_state":glossary_dir_state,
+            "identity_state":identity_state,"identity_links_owner":identity_links_owner,
+            "legacy_identity_section":legacy,"other_glossary_candidates":sorted(other)}
 
 def memory_summary(target: Path, memories: list[str]) -> list[dict]:
     summaries=[]
@@ -228,7 +232,7 @@ def audit(target: Path, candidate: Path, installed_paths: list[str] | None=None,
     candidate_pkg=package(candidate/"skills/using-ariad",candidate); cm=candidate_pkg.get("manifest") or {}
     components={"source_template":contract(candidate,"docs/project-templates/AGENTS.md"), "packaged_agents_asset":contract(candidate,"skills/using-ariad/assets/project-templates/AGENTS.md"),
                 "source_router":probe(candidate,"docs/project-templates/docs/ariad/index.md")[0]=="file", "packaged_router":probe(candidate,"skills/using-ariad/assets/project-templates/docs/ariad/index.md")[0]=="file",
-                "source_glossary":probe(candidate,"docs/project-templates/docs/project/briefing/glossary.md")[0]=="file", "packaged_glossary":probe(candidate,"skills/using-ariad/assets/project-templates/docs/project/briefing/glossary.md")[0]=="file"}
+                "source_glossary":probe(candidate,"docs/project-templates/docs/project/glossary/index.md")[0]=="file", "packaged_glossary":probe(candidate,"skills/using-ariad/assets/project-templates/docs/project/glossary/index.md")[0]=="file"}
     compatible=all((components["source_template"]["marker"],components["source_template"]["directive"],components["packaged_agents_asset"]["marker"],components["packaged_agents_asset"]["directive"],components["source_router"],components["packaged_router"],components["source_glossary"],components["packaged_glossary"]))
     eligible=bool(cm.get("valid") and compatible)
     refs={v:[] for v in LEGACY.values()}
@@ -287,9 +291,11 @@ def audit(target: Path, candidate: Path, installed_paths: list[str] | None=None,
     other_glossaries=domain_language["other_glossary_candidates"]
     if glossary_state == "absent":
         if legacy_glossary == "nonempty":
-            ops["manual_integration"].append(f"preserve nonempty legacy ## Glossary in {IDENTITY_PATH}; after Navigator review move accepted definitions once into {GLOSSARY_PATH}, then replace the legacy section with a link")
+            ops["manual_integration"].append(f"preserve nonempty legacy Glossary section in {IDENTITY_PATH}; after Navigator review move accepted definitions once into {GLOSSARY_DIR}/, then replace the legacy section with a link")
         elif domain_language["identity_state"] == "collision":
             ops["manual_integration"].append(f"{IDENTITY_PATH} is unsafe or colliding; inspect it before adding {GLOSSARY_PATH}")
+        elif domain_language["owner_dir_state"] != "absent":
+            ops["manual_integration"].append(f"{GLOSSARY_DIR} exists without {GLOSSARY_PATH}; review its contents before adding the default index")
         elif not other_glossaries:
             if eligible: ops["safe_additive"].append(f"add dedicated default glossary at {GLOSSARY_PATH}")
         if other_glossaries:
@@ -299,7 +305,7 @@ def audit(target: Path, candidate: Path, installed_paths: list[str] | None=None,
     elif glossary_state == "file":
         ops["retain_unchanged"].append(GLOSSARY_PATH)
         if legacy_glossary == "nonempty":
-            ops["destructive_ambiguous_denied"].append(f"both {GLOSSARY_PATH} and the legacy ## Glossary in {IDENTITY_PATH} contain or may contain current truth; retain both until Navigator-reviewed reconciliation")
+            ops["destructive_ambiguous_denied"].append(f"both {GLOSSARY_PATH} and the legacy Glossary section in {IDENTITY_PATH} contain or may contain current truth; retain both until Navigator-reviewed reconciliation")
         elif legacy_glossary == "placeholder":
             ops["manual_integration"].append(f"replace the legacy glossary placeholder in {IDENTITY_PATH} with a link to {GLOSSARY_PATH}")
         if other_glossaries:

@@ -66,7 +66,7 @@ If no authorized durable owner exists, do not invent one. Mark context release *
 | Short-term material | Durable owner |
 | --- | --- |
 | Current project, product, architecture, environment, or process truth | The focused current document that owns that truth |
-| Accepted project-specific domain language | The project's configured glossary owner; by default `docs/project/briefing/glossary.md` |
+| Accepted project-specific domain language | The project's configured glossary owner; by default one term file in `docs/project/glossary/` |
 | Consequential accepted choice and rationale | Decision record |
 | Planned, active, blocked, deferred, or completed work state | Owning roadmap, Workbench, Change Request, Refinement Story, or issue record |
 | Meaningful completed operational milestone | Worklog entry |

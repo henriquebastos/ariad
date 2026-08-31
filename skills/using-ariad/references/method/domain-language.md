@@ -1,6 +1,6 @@
 # Domain Language
 
-Domain language gives a project one current meaning for terms whose ambiguity would change how people or agents reason about the product. Ariad's default owner is `docs/project/briefing/glossary.md`, a focused current-truth document under the project briefing.
+Domain language gives a project one current meaning for terms whose ambiguity would change how people or agents reason about the product. Ariad's default owner is `docs/project/glossary/`, a directory beside the project briefing that stores one canonical term per Markdown file behind a small `index.md` that explains structure and entry form.
 
 The glossary is not an append-only history file, worklog, specification replacement, or decision ledger. It records accepted language as it applies now. Git preserves ordinary definition history. Use a decision record only when a terminology choice has consequential rationale that future contributors must find without reconstructing it from diffs.
 
@@ -20,10 +20,12 @@ Give each concept one canonical term. State when it applies and when it does not
 
 ## Lean entry form
 
-Use a heading for the canonical term, a direct definition, and the two boundaries. Add the remaining lines only when they carry information; do not create empty fields.
+Store one term per file, named after the canonical term in lowercase kebab-case, so definitions can grow and change independently instead of contending for one document. Keep the directory flat and do not maintain a term list in the index; the term files are the inventory.
+
+Use the canonical term as the file's heading, then a direct definition and the two boundaries. Add the remaining lines only when they carry information; do not create empty fields. Link related terms when the relationship helps retrieval.
 
 ```markdown
-## Member
+# Member
 
 A person with an active seat in a Workspace.
 

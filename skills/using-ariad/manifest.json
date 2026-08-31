@@ -77,7 +77,7 @@
     },
     {
       "destination": "references/method/domain-language.md",
-      "sha256": "fe5b770e2b1e48351b6d978f24601c9121ac30d30f0162c1403ff824a4f62dfd",
+      "sha256": "e6a453349b4c5ca82aec040f6f4246ac32d0dd21f0ecc5cc3a0b2b528ad6fc57",
       "source": "docs/method/domain-language.md"
     },
     {
@@ -102,7 +102,7 @@
     },
     {
       "destination": "references/method/memory-closure.md",
-      "sha256": "a4496f110a9579d9fcd3dd11e647c918a1ad8b61f5b7a50b57bb947157003567",
+      "sha256": "b04b7feae3a7c4ebd4c70e384ce923dd4e6b1581487da1ba0bc534c34bce0d61",
       "source": "docs/method/memory-closure.md"
     },
     {
@@ -132,7 +132,7 @@
     },
     {
       "destination": "assets/project-templates/docs/ariad/index.md",
-      "sha256": "3d8108608279e98f3b1d4de97ca3d7e118647543f2eaede07b2da439e214a1af",
+      "sha256": "8f2175e54fdb70fbe527629d6aeab2c3ec80e7b5ac68f8e05cde37c9267926ef",
       "source": "docs/project-templates/docs/ariad/index.md"
     },
     {
@@ -142,7 +142,7 @@
     },
     {
       "destination": "assets/project-templates/docs/process/development-guide/documentation-and-memory.md",
-      "sha256": "044d8f43967943bd484fb585c9fe8a4db80b6255a0d249c3e3198b397504e19f",
+      "sha256": "45c2368e13262b73a976aa48ac6fa2ddbe5733bd72109d7e351b67245e25679e",
       "source": "docs/project-templates/docs/process/development-guide/documentation-and-memory.md"
     },
     {
@@ -201,18 +201,13 @@
       "source": "docs/project-templates/docs/project/briefing/current-state.md"
     },
     {
-      "destination": "assets/project-templates/docs/project/briefing/glossary.md",
-      "sha256": "57ccb27f5b290ac55a18313cc80f4efe8b2d36d83001a13cb28d8ca5dbcedb3f",
-      "source": "docs/project-templates/docs/project/briefing/glossary.md"
-    },
-    {
       "destination": "assets/project-templates/docs/project/briefing/identity-and-purpose.md",
-      "sha256": "9a584741cd779aa2321b0a55c61e620c2c5ff4fde6f3f3921756b8b141aad2bd",
+      "sha256": "6639b36a94becd24bb300f7f205ce9baa417bc78640fc4e0e6f0d6179c1d2b53",
       "source": "docs/project-templates/docs/project/briefing/identity-and-purpose.md"
     },
     {
       "destination": "assets/project-templates/docs/project/briefing/index.md",
-      "sha256": "e306bda0bb9ea2a298962e305a22f6040e818dd000139c80f97b1a106c5393e5",
+      "sha256": "1e926cc9f9dfdbb01ed0f642b6843594603edf268cd1c48746810ba4bcd74c7a",
       "source": "docs/project-templates/docs/project/briefing/index.md"
     },
     {
@@ -241,6 +236,11 @@
       "source": "docs/project-templates/docs/project/exploration/index.md"
     },
     {
+      "destination": "assets/project-templates/docs/project/glossary/index.md",
+      "sha256": "d6ef3f91249aaf4cf5ed052a83758221989295da649a4223d8ae2613fd353aa7",
+      "source": "docs/project-templates/docs/project/glossary/index.md"
+    },
+    {
       "destination": "assets/project-templates/docs/project/roadmap/index.md",
       "sha256": "1fbd799cd40b9f3f43eca9160da3222f5aa8247ab05acf532a61ad2e4baad326",
       "source": "docs/project-templates/docs/project/roadmap/index.md"
@@ -262,7 +262,7 @@
     },
     {
       "destination": "SKILL.md",
-      "sha256": "5db5a1f7b1bac16814a3dc4dba07bf002574cc83a3df4ff85bfad006dd97ad77",
+      "sha256": "49820b657e578e91cdffc1c3546945c519e9a7a0ced247e6efbd5dfc3d16e0d5",
       "source": "authored:SKILL.md"
     },
     {
@@ -272,9 +272,9 @@
     }
   ],
   "format_version": "1",
-  "method_digest": "f6bb6577c0ab3650b67a15373fcb3e486e0d7243e40d810664550b37e49a4a52",
+  "method_digest": "c118e38da423a3b07de392e3000b864613e384540b6d5180cfac180426a5b323",
   "package": "using-ariad",
-  "package_digest": "9e6dadb6a98c2a0d24f672a2dc89428b8e6ff9737efb74abdec1afc1ed8a0f67",
+  "package_digest": "7302f17bec822017dfb00302d5ec0613652e859a8de17899ef81abbca28a873e",
   "package_version": "0.3.0",
   "source_path": "skills/using-ariad"
 }

@@ -29,7 +29,8 @@ Do not overwrite files without showing me the proposed content first.
 
 Prepare drafts for:
 
-- docs/project/briefing/index.md and its focused identity/purpose, glossary, current-state, and constraints/environment documents
+- docs/project/briefing/index.md and its focused identity/purpose, current-state, and constraints/environment documents
+- docs/project/glossary/index.md and one file per accepted project-specific term
 - docs/product/principles/index.md and current-principles.md
 - docs/project/roadmap/index.md, keeping it as a structure guide rather than a central mutable work list
 - docs/process/development-guide/index.md and the relevant focused current-policy documents it links

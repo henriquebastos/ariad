@@ -50,9 +50,9 @@ nav:
       - Project Briefing:
           - project-templates/docs/project/briefing/index.md
           - Identity and Purpose: project-templates/docs/project/briefing/identity-and-purpose.md
-          - Glossary: project-templates/docs/project/briefing/glossary.md
           - Current State: project-templates/docs/project/briefing/current-state.md
           - Constraints and Environment: project-templates/docs/project/briefing/constraints-and-environment.md
+      - Project Glossary: project-templates/docs/project/glossary/index.md
       - Decisions: project-templates/docs/project/decisions/index.md
       - Exploration: project-templates/docs/project/exploration/index.md
       - Roadmap: project-templates/docs/project/roadmap/index.md

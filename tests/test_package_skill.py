@@ -58,7 +58,7 @@ class PackageSkillTests(unittest.TestCase):
         destination = "references/method/domain-language.md"
         self.assertIn(destination, generated)
         self.assertEqual(generated[destination], (ROOT / "docs/method/domain-language.md").read_bytes())
-        self.assertIn("assets/project-templates/docs/project/briefing/glossary.md", generated)
+        self.assertIn("assets/project-templates/docs/project/glossary/index.md", generated)
         skill = (ROOT / "skills/using-ariad/SKILL.md").read_text(encoding="utf-8")
         self.assertIn(f"]({destination})", skill)
 

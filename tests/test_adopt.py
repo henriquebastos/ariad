@@ -32,10 +32,10 @@ class AdoptTests(unittest.TestCase):
             actual = {p.relative_to(target) for p in target.rglob("*") if p.is_file()}
             self.assertEqual(actual, expected)
             self.assertFalse((target / "index.md").exists())
-            self.assertTrue((target / "docs/project/briefing/glossary.md").is_file())
+            self.assertTrue((target / "docs/project/glossary/index.md").is_file())
             identity = (target / "docs/project/briefing/identity-and-purpose.md").read_text()
             self.assertNotIn("## Glossary", identity)
-            self.assertIn("[glossary](glossary.md)", identity)
+            self.assertIn("[glossary](../glossary/index.md)", identity)
             result = self.run_adopt(target, True)
             self.assertEqual(result.returncode, 0)
             self.assertIn("already adopted", result.stdout)

@@ -14,4 +14,4 @@ Run `python scripts/audit.py /path/to/project --candidate /path/to/this/ariad/ch
 
 Project-owned instructions, memory, statuses, and adaptations are not package drift. Semantic migration requires Driver investigation and Navigator judgment. Never overwrite a root or nested `AGENTS.md`, old monolith, history, or custom memory; never partially edit an installed skill. Package replacement and local-document migration are separate, deliberate operations.
 
-If `identity-and-purpose.md` contains a nonempty legacy `## Glossary`, retain it until the Navigator accepts a move into the dedicated owner. Never copy it into a second current definition set or remove it automatically. When both owners contain content, report the ambiguity and deny destructive automation.
+If `identity-and-purpose.md` contains a nonempty legacy `Glossary` section at any heading level, retain it until the Navigator accepts a move into the dedicated owner. Never copy it into a second current definition set or remove it automatically. When both owners contain content, report the ambiguity and deny destructive automation.

@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACT = ROOT / "docs/method/domain-language.md"
 SKILL = ROOT / "skills/using-ariad/SKILL.md"
-GLOSSARY = ROOT / "docs/project-templates/docs/project/briefing/glossary.md"
+GLOSSARY = ROOT / "docs/project-templates/docs/project/glossary/index.md"
 IDENTITY = ROOT / "docs/project-templates/docs/project/briefing/identity-and-purpose.md"
 BRIEFING_INDEX = ROOT / "docs/project-templates/docs/project/briefing/index.md"
 
@@ -59,8 +59,8 @@ class DomainLanguageContractTests(unittest.TestCase):
         identity = IDENTITY.read_text(encoding="utf-8")
         index = BRIEFING_INDEX.read_text(encoding="utf-8")
         self.assertNotIn("## Glossary", identity)
-        self.assertIn("[glossary](glossary.md)", identity)
-        self.assertIn("[Glossary](glossary.md)", index)
+        self.assertIn("[glossary](../glossary/index.md)", identity)
+        self.assertIn("[Glossary](../glossary/index.md)", index)
         for field in ("Use when:", "Do not use for:", "Avoid:", "Example:", "Detail:"):
             self.assertIn(field, self.glossary)
         self.assertIn("remove unused lines rather than leaving empty fields", self.glossary)

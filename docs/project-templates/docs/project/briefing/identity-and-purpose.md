@@ -10,4 +10,4 @@ Which stable assumptions guide implementation? Include target users, experience 
 
 ## Domain Language
 
-Accepted project-specific terminology lives in the [glossary](glossary.md). Link to that owner instead of copying definitions here.
+Accepted project-specific terminology lives in the [glossary](../glossary/index.md). Link to that owner instead of copying definitions here.

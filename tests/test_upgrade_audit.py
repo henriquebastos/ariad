@@ -80,24 +80,40 @@ class UpgradeAuditTests(unittest.TestCase):
 
             self.assertEqual(before, tree_digest(target))
             self.assertEqual(identity.read_text(), content)
-            self.assertFalse((briefing / "glossary.md").exists())
+            self.assertFalse((target / "docs/project/glossary").exists())
             self.assertEqual(data["domain_language"]["legacy_identity_section"], "nonempty")
             self.assertEqual(data["domain_language"]["owner_state"], "absent")
             operations = "\n".join(data["operations"]["manual_integration"])
-            self.assertIn("preserve nonempty legacy ## Glossary", operations)
+            self.assertIn("preserve nonempty legacy Glossary section", operations)
             self.assertIn("move accepted definitions once", operations)
+
+    def test_deep_heading_legacy_glossary_is_still_detected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp); briefing = target / "docs/project/briefing"; briefing.mkdir(parents=True)
+            identity = briefing / "identity-and-purpose.md"
+            identity.write_text("# Identity and Purpose\n\n## Domain\n\n### Glossary\n\nMember — a person with a paid seat.\n")
+
+            data = json.loads(self.run_audit(target).stdout)
+
+            self.assertEqual(data["domain_language"]["legacy_identity_section"], "nonempty")
+            additions = "\n".join(data["operations"]["safe_additive"])
+            self.assertNotIn("add dedicated default glossary", additions)
+            self.assertIn("preserve nonempty legacy Glossary section", "\n".join(data["operations"]["manual_integration"]))
 
     def test_coexisting_legacy_and_dedicated_glossaries_deny_automatic_reconciliation(self):
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp); briefing = target / "docs/project/briefing"; briefing.mkdir(parents=True)
             (briefing / "identity-and-purpose.md").write_text("# Identity\n\n## Glossary\n\n### Member\n\nLegacy meaning.\n")
-            (briefing / "glossary.md").write_text("# Glossary\n\n## Member\n\nCurrent meaning.\n")
+            dedicated = target / "docs/project/glossary"; dedicated.mkdir(parents=True)
+            (dedicated / "index.md").write_text("# Glossary\n\nOne term per file.\n")
+            (dedicated / "member.md").write_text("# Member\n\nCurrent meaning.\n")
 
             data = json.loads(self.run_audit(target).stdout)
 
             denied = "\n".join(data["operations"]["destructive_ambiguous_denied"])
             self.assertIn("retain both until Navigator-reviewed reconciliation", denied)
-            self.assertIn("docs/project/briefing/glossary.md", data["operations"]["retain_unchanged"])
+            self.assertIn("docs/project/glossary/index.md", data["operations"]["retain_unchanged"])
+            self.assertNotIn("docs/project/glossary/member.md", data["domain_language"]["other_glossary_candidates"])
 
     def test_alternate_glossary_blocks_safe_addition_of_a_duplicate_owner(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -107,13 +123,38 @@ class UpgradeAuditTests(unittest.TestCase):
             data = json.loads(self.run_audit(target).stdout)
 
             self.assertEqual(data["domain_language"]["other_glossary_candidates"], ["docs/domain/glossary.md"])
-            self.assertNotIn("add dedicated default glossary at docs/project/briefing/glossary.md", data["operations"]["safe_additive"])
+            self.assertNotIn("add dedicated default glossary at docs/project/glossary/index.md", data["operations"]["safe_additive"])
             manual = "\n".join(data["operations"]["manual_integration"])
             self.assertIn("review existing glossary candidates", manual)
 
+    def test_alternate_glossary_is_detected_by_name_without_a_glossary_heading(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            named_file = target / "docs/domain-glossary.md"; named_file.parent.mkdir(parents=True)
+            named_file.write_text("# Project Terms\n\nMember — a project-specific meaning.\n")
+            named_dir = target / "docs/glossary"; named_dir.mkdir()
+            (named_dir / "terms.md").write_text("# Terms\n\nInvoice — a billing artifact.\n")
+
+            data = json.loads(self.run_audit(target).stdout)
+
+            self.assertEqual(data["domain_language"]["other_glossary_candidates"], ["docs/domain-glossary.md", "docs/glossary/terms.md"])
+            self.assertNotIn("add dedicated default glossary at docs/project/glossary/index.md", data["operations"]["safe_additive"])
+
+    def test_owner_directory_without_index_requires_manual_review(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp); dedicated = target / "docs/project/glossary"; dedicated.mkdir(parents=True)
+            (dedicated / "member.md").write_text("# Member\n\nA person with an active paid seat.\n")
+
+            data = json.loads(self.run_audit(target).stdout)
+
+            self.assertEqual(data["domain_language"]["owner_state"], "absent")
+            self.assertEqual(data["domain_language"]["owner_dir_state"], "dir")
+            self.assertNotIn("add dedicated default glossary at docs/project/glossary/index.md", data["operations"]["safe_additive"])
+            self.assertIn("review its contents before adding the default index", "\n".join(data["operations"]["manual_integration"]))
+
     def test_installed_package_glossary_asset_is_not_a_project_owner(self):
         with tempfile.TemporaryDirectory() as tmp:
-            target = Path(tmp); asset = target / "skills/using-ariad/assets/project-templates/docs/project/briefing/glossary.md"
+            target = Path(tmp); asset = target / "skills/using-ariad/assets/project-templates/docs/project/glossary/index.md"
             asset.parent.mkdir(parents=True); asset.write_text("# Glossary\n")
 
             data = json.loads(self.run_audit(target).stdout)
@@ -197,6 +238,9 @@ class UpgradeAuditTests(unittest.TestCase):
             data = json.loads(self.run_audit(target).stdout)
             self.assertIn("add minimal root AGENTS.md entrypoint", data["operations"]["safe_additive"])
             self.assertIn("add docs/ariad/index.md router", data["operations"]["safe_additive"])
+            self.assertIn("add dedicated default glossary at docs/project/glossary/index.md", data["operations"]["safe_additive"])
+            self.assertTrue(data["candidate_compatibility"]["source_glossary"])
+            self.assertTrue(data["candidate_compatibility"]["packaged_glossary"])
             data = json.loads(self.run_audit(target, ROOT, "--skill-destination", ".agents/skills/using-ariad").stdout)
             self.assertTrue(any(x.startswith("install complete") for x in data["operations"]["safe_additive"]))
             (target / "AGENTS.md").write_text("custom\n")

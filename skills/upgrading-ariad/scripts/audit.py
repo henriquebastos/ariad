@@ -18,6 +18,7 @@ MODULAR = {k: v.removesuffix(".md") + "/index.md" for k, v in LEGACY.items()}
 IDENTITY_PATH = "docs/project/briefing/identity-and-purpose.md"
 GLOSSARY_DIR = "docs/project/glossary"
 GLOSSARY_PATH = GLOSSARY_DIR + "/index.md"
+# Frozen registry of placeholder bodies from released identity templates, compared whitespace-normalized.
 LEGACY_GLOSSARY_PLACEHOLDERS = {"Define project-specific terms an agent must understand."}
 DOC_ROOTS = ("docs/process", "docs/project", "docs/product", "docs/references", "docs/operator")
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
@@ -175,7 +176,7 @@ def domain_language_report(target: Path, text_files: list[Path], excluded_roots:
             body=markdown_section(identity_text,"Glossary")
             identity_links_owner="glossary/index.md" in identity_text
         except OSError: body=None; identity_state="collision"
-        if body is not None: legacy="placeholder" if not body or body in LEGACY_GLOSSARY_PLACEHOLDERS else "nonempty"
+        if body is not None: legacy="placeholder" if not body or " ".join(body.split()) in LEGACY_GLOSSARY_PLACEHOLDERS else "nonempty"
     glossary_state,_=probe(target,GLOSSARY_PATH)
     glossary_dir_state,_=probe(target,GLOSSARY_DIR)
     heading=re.compile(r"^#{1,6}\s+Glossary\s*#*\s*$",re.IGNORECASE|re.MULTILINE)

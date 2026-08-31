@@ -100,6 +100,17 @@ class UpgradeAuditTests(unittest.TestCase):
             self.assertNotIn("add dedicated default glossary", additions)
             self.assertIn("preserve nonempty legacy Glossary section", "\n".join(data["operations"]["manual_integration"]))
 
+    def test_reflowed_placeholder_still_classifies_as_placeholder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp); briefing = target / "docs/project/briefing"; briefing.mkdir(parents=True)
+            identity = briefing / "identity-and-purpose.md"
+            identity.write_text("# Identity and Purpose\n\n## Glossary\n\nDefine project-specific terms\nan agent  must understand. \n")
+
+            data = json.loads(self.run_audit(target).stdout)
+
+            self.assertEqual(data["domain_language"]["legacy_identity_section"], "placeholder")
+            self.assertIn("replace the legacy glossary placeholder", "\n".join(data["operations"]["manual_integration"]))
+
     def test_coexisting_legacy_and_dedicated_glossaries_deny_automatic_reconciliation(self):
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp); briefing = target / "docs/project/briefing"; briefing.mkdir(parents=True)

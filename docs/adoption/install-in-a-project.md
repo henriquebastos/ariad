@@ -11,6 +11,8 @@ mkdir -p /path/to/project/.agents/skills
 cp -R /path/to/ariad/skills/using-ariad /path/to/project/.agents/skills/
 ```
 
+If the destination `using-ariad` directory already exists, do not copy into it. Report the existing installation and stop for Navigator direction; updating it is the separate skill-replacement operation below, applied only as one complete snapshot.
+
 `.agents/skills/` is conventional, not universal. Runtime-native installation is valid, or open `using-ariad/SKILL.md` manually. Record the package version and manifest `package_digest` to pin the complete snapshot; `method_digest` identifies canonical reference inputs only.
 
 Also record the actual repository URL and Git revision from which the package was copied. Package metadata uses repository-relative source paths so the same Ariad commit works unchanged from upstream or a fork.
@@ -57,7 +59,20 @@ cp -n /path/to/ariad/docs/project-templates/docs/product/principles/*.md docs/pr
 
 Move every real current premise, rule, and principle from the three `migration-source.md` files into the focused documents that now own it. Compare and retain local rules instead of replacing them with defaults. Preserve consequential rationale in decision records, update `AGENTS.md` and local links to each directory's `index.md`, then delete the migration sources. Review `git diff` before committing to confirm no local knowledge was lost. The adopter intentionally does not perform this judgment-heavy migration.
 
-When upgrading a modular briefing created before the dedicated glossary existed, inspect `docs/project/briefing/identity-and-purpose.md` before adding `docs/project/glossary/`. If its `## Glossary` section contains real content, preserve that file unchanged until the Navigator reviews a move: create the dedicated owner without overwriting any existing file, move each accepted definition once, replace the old section with a link, and verify the definition no longer exists in both places. If both locations contain content or another local glossary exists, surface the conflict and reconcile it manually. The report-only upgrade audit identifies these cases; it never copies or deletes glossary content.
+When upgrading a modular briefing created before the dedicated glossary existed, inspect `docs/project/briefing/identity-and-purpose.md` before adding `docs/project/glossary/`. If a legacy `Glossary` section at any heading level contains real content, preserve that file unchanged until the Navigator reviews a move: create the dedicated owner without overwriting any existing file, move each accepted definition once, replace the old section with a link, and verify the definition no longer exists in both places. If both locations contain content or another local glossary exists, surface the conflict and reconcile it manually. The report-only upgrade audit identifies these cases; it never copies or deletes glossary content.
+
+## Verify the installation
+
+Show the resulting diff and verify:
+
+- runtime discovery or a documented manual-loading fallback reaches the installed `SKILL.md`;
+- the skill routes to its installed `references/`;
+- project instructions route agents into Ariad without losing existing instructions;
+- no pre-existing project-owned file was overwritten;
+- local documents distinguish canonical guidance from deliberate project adaptations;
+- the recorded source repository, revision, package version, and manifest digests match the installed snapshot.
+
+Report unresolved collisions or adaptation choices to the Navigator. Installation is complete only after the Navigator accepts the resulting project integration.
 
 ## Run one small change
 

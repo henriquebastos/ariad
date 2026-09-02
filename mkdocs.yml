@@ -81,6 +81,7 @@ nav:
   - Optional Integrations:
       - Mirror Extension (Maestro): extension/index.md
       - Personal Memory (AI Memory): extension/ai-memory.md
+      - Work Coordination Store: extension/work-coordination.md
 markdown_extensions:
   - admonition
   - toc:

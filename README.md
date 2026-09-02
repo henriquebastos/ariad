@@ -57,7 +57,7 @@ The shortest adoption path:
 
 `.agents/skills/using-ariad/` is a preferred conventional project-local location, not a universal one. Use runtime-native installation or read `SKILL.md` manually when needed. Replacing a skill snapshot and manually migrating adapted local templates are separate operations; no generic automatic update or migration is claimed. [Mirror and Maestro](docs/extension/index.md) are optional adapters consuming the same method package.
 
-[AI Memory compatibility](docs/extension/ai-memory.md) defines a different optional boundary: personal, horizontal memory may advise Ariad work, but never becomes project authority or a prerequisite.
+[AI Memory compatibility](docs/extension/ai-memory.md) defines a different optional boundary: personal, horizontal memory may advise Ariad work, but never becomes project authority or a prerequisite. [Work coordination stores](docs/extension/work-coordination.md) define a third: an orchestration skill may run a delivery arc through an operational task store, which never becomes a durable owner of project meaning.
 
 ## Documentation site
 

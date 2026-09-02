@@ -19,6 +19,14 @@ Do not mirror this project's vision, explorations, decisions, principles, tasks,
 
 Document any repository-visible personal-memory configuration, privacy constraints, or capture exceptions under project constraints and environment. Ariad adoption itself requires no personal-memory command, service, database, or marker file.
 
+When resuming work, reconstruct project state through the canonical `method/memory-closure` progressive resume: entrypoint, Git state, briefing, then active work. Treat an injected personal-memory handoff as advisory conversational context and pointers, never as project state.
+
+## Optional Work Coordination Store
+
+An orchestration skill or runtime may coordinate a delivery arc through an operational store of self-contained tasks, claims, dependencies, and review findings. Such a store is inspectable operational state, like the working tree — never a durable owner of project meaning, delivery history, or verification evidence. Ariad work proceeds the same when no store is present; coordination may happen within the session itself.
+
+At arc closure, promote outcomes that changed project truth into their Ariad owners and discard the rest; a record in the store never satisfies promotion. A review finding in the store is addressed to an implementer within the arc; a finding that must outlive the arc graduates into a debt item, decision, or exploration instead of lingering in the store.
+
 ## Conflict-Resistant Memory
 
 Use one file per durable artifact when a surface may be edited by multiple people or agents.

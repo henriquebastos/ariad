@@ -142,7 +142,7 @@
     },
     {
       "destination": "assets/project-templates/docs/process/development-guide/documentation-and-memory.md",
-      "sha256": "45c2368e13262b73a976aa48ac6fa2ddbe5733bd72109d7e351b67245e25679e",
+      "sha256": "6147a6ff910c11c0bb7cf610c4a3eb9c02bc30d94d0b60fa17db312efc80ebc9",
       "source": "docs/project-templates/docs/process/development-guide/documentation-and-memory.md"
     },
     {
@@ -262,7 +262,7 @@
     },
     {
       "destination": "SKILL.md",
-      "sha256": "49820b657e578e91cdffc1c3546945c519e9a7a0ced247e6efbd5dfc3d16e0d5",
+      "sha256": "bb8791fd07601bfa2d7023606f98a1a8a5fa08a0d82e66636e7a68a127c84a5b",
       "source": "authored:SKILL.md"
     },
     {
@@ -274,7 +274,7 @@
   "format_version": "1",
   "method_digest": "c118e38da423a3b07de392e3000b864613e384540b6d5180cfac180426a5b323",
   "package": "using-ariad",
-  "package_digest": "7302f17bec822017dfb00302d5ec0613652e859a8de17899ef81abbca28a873e",
-  "package_version": "0.3.0",
+  "package_digest": "5100677d4a2ceea18fc9fe22909ed36c37ce6cdc88ffc64c8bdf13a8ca61bbc2",
+  "package_version": "0.4.0",
   "source_path": "skills/using-ariad"
 }

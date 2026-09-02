@@ -3,7 +3,7 @@ name: using-ariad
 description: Use Ariad's runtime-independent human-agent development method when orienting, exploring, delivering, refining, or adopting its project memory templates in a software repository.
 license: MIT
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
   source-path: "skills/using-ariad"
   method-digest: "sha256:c118e38da423a3b07de392e3000b864613e384540b6d5180cfac180426a5b323"
 ---
